@@ -1,6 +1,6 @@
 import React from 'react'
-import Sidebar from "../components/Sidebar"
-import Data from './datasets/data'
+import Sidebar from "../../components/Sidebar"
+import Data from './data'
 import { Link } from 'react-router-dom';
 
 

@@ -3,7 +3,7 @@ import axios from 'axios'
 import { useNavigate, Link } from 'react-router-dom'
 
 import Navbar from "../../components/Navbar"
-
+// Signing into account
 function Signin(){
     const [info, setInfo] = useState({email: '', password: ''})
     const [error, setError] = useState('')

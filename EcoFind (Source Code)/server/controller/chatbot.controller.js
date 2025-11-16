@@ -1,5 +1,11 @@
 import ChatbotService from '../service/chatbot.service.js'
 
+/*
+ * Handles HTTP requests related to chatbot interactions.
+ * - retrieve: receives an array of chat messages from the client,
+ *   forwards them to the ChatbotService, and returns the assistant's reply
+*/
+
 class ChatbotController{
     async retrieve(req,res,next){
         try{

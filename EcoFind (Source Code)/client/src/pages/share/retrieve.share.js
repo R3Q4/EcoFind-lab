@@ -5,6 +5,7 @@ import ProfilePic from './user.share'
 import Like from './likes'
 import Comments from './comments.share'
 
+// Displaying all posts from community
 function Retrieve({post, token}){
     return(
         <div>

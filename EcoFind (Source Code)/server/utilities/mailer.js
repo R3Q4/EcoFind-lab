@@ -2,6 +2,7 @@ import nodemailer from 'nodemailer'
 import dotenv from 'dotenv'
 dotenv.config()
 
+// nodemailer transporter configured to use Gmail
 const transporter = nodemailer.createTransport({
   service: 'gmail',
   auth: {
@@ -10,6 +11,7 @@ const transporter = nodemailer.createTransport({
   },
 })
 
+// sends emailer using configured Gmail transporter
 export async function send(email, url, sub, msg) {
 
   const mailOptions = {

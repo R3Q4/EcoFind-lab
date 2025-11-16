@@ -1,5 +1,14 @@
 import AuthService from '../service/auth.service.js'
 
+/*
+ * Handles all authentication-related HTTP requests:
+ *  - login: verifies user credentials and returns a JWT token
+ *  - register: creates a new user account and sends a verification email
+ *  - verify: verifies a user's email using a token
+ *  - reset: resets a user's password using a token
+ *  - forget: sends a password reset email
+ *  - logout: invalidates a JWT token
+*/
 class AuthController {
     async login(req, res, next) {
         try {
@@ -19,6 +28,7 @@ class AuthController {
         }
     }
 
+    // email verification
     async verify (req, res, next){
         try {
             const {token} = req.query
@@ -30,6 +40,7 @@ class AuthController {
         }
     }
 
+    // password reset
     async reset(req, res, next){
         try{
             const {token} = req.query

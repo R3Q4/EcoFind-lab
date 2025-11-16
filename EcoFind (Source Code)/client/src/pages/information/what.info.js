@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import axios from 'axios'
 
+// What can be recycled page
 const What = () => {
     const [data, setData] = useState([])
 

@@ -1,10 +1,5 @@
 import pool from '../config/database.js'
 
-/*
-TABLE SCHEMA: users (user_id, privacy, donated, repaired, resold)
-KEY: id
-FOREIGN KEY: id
-*/
 
 class UserDAO {
     // CRUD

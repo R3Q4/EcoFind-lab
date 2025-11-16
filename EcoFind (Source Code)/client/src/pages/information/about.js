@@ -1,7 +1,7 @@
 import React from 'react'
 import Homepage from './homepage'
 import Sidebar from "../../components/Sidebar"
-
+// About - homepage 
 const About = () => {
     return(
         <div className='flex min-h-screen'>

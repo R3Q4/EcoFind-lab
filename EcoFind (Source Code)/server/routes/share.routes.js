@@ -20,7 +20,7 @@ const upload = multer({
 })
 const router = Router()
 
-// Public Routes
+// Public Share Routes
 router.post("/upload", verifyToken, upload.single('image'), ShareController.uploading)
 router.get("/retrieve", verifyToken, ShareController.retrieve)
 

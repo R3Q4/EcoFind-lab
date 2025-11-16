@@ -2,8 +2,13 @@
 import EnquiryService from '../service/enquiry.service.js'
 import FAQ from '../data/faq.data.js' 
 
-
+/*
+ * - upload: Receives a new enquiry from the user and saves it using EnquiryService.
+ * - retrieve: Retrieves all enquiries submitted by the authenticated user.
+ * - retrieveFAQ: Returns the predefined list of FAQs.
+*/
 class EnquiryController {
+    // creates new enquiry
     async upload(req, res, next) {
 
       try{
@@ -16,6 +21,7 @@ class EnquiryController {
 
     }
 
+    // retrieves all enquiries of logged-in user
     async retrieve(req, res, next){
       try{
         const user_id = req.user.id

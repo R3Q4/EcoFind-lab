@@ -1,6 +1,7 @@
 
 import React from 'react'
 
+// Finding out how to recycle
 const How = () => {
     return(
       <div className='min-h-screen'>

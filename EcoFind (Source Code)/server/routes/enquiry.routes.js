@@ -4,7 +4,7 @@ import authMiddleware from '../middleware/auth.middleware.js'
 import verifyToken from '../utilities/verifier.js'
 const router = Router()
 
-// Public Routes
+// Public Enquiry Routes
 
 router.post("/upload", verifyToken, EnquiryController.upload)
 router.get("/retrieve", verifyToken, EnquiryController.retrieve)

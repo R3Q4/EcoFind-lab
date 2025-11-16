@@ -3,6 +3,7 @@ import Sidebar from '../../components/Sidebar.js'
 import axios from 'axios'
 import { useNavigate } from 'react-router-dom'
 
+// Enquiry page
 const FeedbackEnquiry = () =>{
     const navigate = useNavigate()
 

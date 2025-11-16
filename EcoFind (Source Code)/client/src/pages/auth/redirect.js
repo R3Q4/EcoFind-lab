@@ -3,20 +3,21 @@ import { useLocation } from 'react-router-dom'
 
 import Navbar from '../../components/Navbar'
 
+// Redirection from email verification
 export default function Redirect(){
     const [status, setStatus] = useState(null)
     const [message, setMessage] = useState('')
     const location = useLocation()
 
 
-useEffect(() => {
-  const params = new URLSearchParams(location.search);
-  const statusParam = params.get("status");
-  const messageParam = params.get("message");
+    useEffect(() => {
+      const params = new URLSearchParams(location.search)
+      const statusParam = params.get("status")
+      const messageParam = params.get("message")
 
-  setStatus(statusParam === "success");
-  setMessage(messageParam || "");
-}, [location.search]);
+      setStatus(statusParam === "success")
+      setMessage(messageParam || "")
+    }, [location.search])
 
 
   return(
@@ -42,12 +43,10 @@ useEffect(() => {
             <p className="text-gray-700 mb-6">{message}</p>
 
             {/* Button / Link */}
-            <a
-              href="/signin"
+            <a href="/signin"
               className={`inline-block w-full py-3 rounded-lg font-semibold
                           ${status ? "bg-green-600 hover:bg-green-700 text-white" : "bg-red-600 hover:bg-red-700 text-white"}
-                          transition-colors`}
-            >
+                          transition-colors`}>
               Go to Login
             </a>
           </div>

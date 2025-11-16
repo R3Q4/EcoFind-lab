@@ -1,5 +1,6 @@
 import react from 'react'
 
+// Determining locations based on donation locations
 export default function Location({ donationPoints, openModal }) {
 
     const helperFilter = (description) => {
@@ -44,7 +45,7 @@ export default function Location({ donationPoints, openModal }) {
         }
 
         return items
-    };
+    }
 
     return(
     <div className=''>

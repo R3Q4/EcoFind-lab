@@ -1,6 +1,6 @@
 
 import React from 'react'
-
+// importance of recycling page
 const Why = () => {
     return(
         <div className='min-h-screen relative text-white '>                

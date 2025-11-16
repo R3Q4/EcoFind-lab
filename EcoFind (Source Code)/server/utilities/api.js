@@ -1,9 +1,14 @@
-
+/*
+  1. Calls the poll-download endpoint for the given dataset ID.
+  2. Validates the response and extracts the actual download URL.
+  3. Fetches the dataset file (usually CSV).
+*/
 
 export const fetchFromAPI = async (dataset_ID) => {
     const url = "https://api-open.data.gov.sg/v1/public/api/datasets/" + dataset_ID + "/poll-download"
 
     try {
+        // fetch api 
         let response = await fetch(url)
         if (!response.ok) {
             throw new Error('Failed to fetch poll-download data')
@@ -14,32 +19,17 @@ export const fetchFromAPI = async (dataset_ID) => {
             throw new Error(jsonData['errMsg'])
         }
 
+        // Extract file 
         const fetchUrl = jsonData['data']['url']
         response = await fetch(fetchUrl)
         if (!response.ok) {
             throw new Error('Failed to fetch inner data')
         }
 
+        // fetching datasets
         const data = await response.text()
         return data
     } catch (err) {
         throw err
     }
 } 
-
-
-{/**const dataset_ID = "d_db40d004afeb5a7f0f555fdcc34934cc";
-
-   fetchFromAPI(dataset_ID)
-    .then(data => {
-        console.log("Data fetched successfully:");
-        console.log(data
-
-        );
-
-        
-    })
-    .catch(err => {
-        console.error("Error:", err.message);
-    }); 
-     */}

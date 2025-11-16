@@ -1,5 +1,6 @@
 import React from 'react'
-//keep up with latest updates VS recycling
+
+// Articles related to recycling and latest information
 const Article= () =>{
     return(
         <div className='mb-20'>

@@ -2,12 +2,14 @@ import React, { useState, useEffect } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import Navbar from '../../components/Navbar'
 
+/* Redirection page after clicking on email token */
 export default function Redirect() {
     const [status, setStatus] = useState(null)
     const [message, setMessage] = useState('')
     const location = useLocation()
     const navigate = useNavigate()
 
+    // Removing account from system
     useEffect(() => {
         const params = new URLSearchParams(location.search)
         const statusParam = params.get('status') 

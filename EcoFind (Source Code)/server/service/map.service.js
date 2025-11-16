@@ -1,5 +1,17 @@
-import { fetchFromAPI } from "../utilities/api.js"
+/*
+ * MapService handles retrieval and filtering of location-based datasets, 
+ * formatting data for frontend use and finding nearest locations 
+ * to a given address.
+ * 
+ * Supports keyword filtering, multiple datasets and uses 
+ * OpenStreetMap Nominatim API to geocode addresses for distance calculations.
+*/
 
+import { fetchFromAPI } from "../utilities/api.js"
+/*
+  Formats raw dataset GeoJSON into a consistent structure
+  for displaying locations on maps
+*/
 const formatData = (rawData) => {
   if (!rawData.features) return [];
 
@@ -29,11 +41,12 @@ const formatData = (rawData) => {
       description: properties.DESCRIPTION || 'No description',
       website: properties.HYPERLINK || '',
       location: geometry?.coordinates
-        ? [geometry.coordinates[1], geometry.coordinates[0]]
+        ? [geometry.coordinates[1], geometry.coordinates[0]] //Convert to [lat, lon]
         : null
     }
   })
 }
+// calculate distance bet 2 coordinates using Haversine
 const nearestFinderAlgo = (coord1, coord2) => {
   const toRad = x => (x * Math.PI) / 180;
   const [lat1, lon1] = coord1;
@@ -50,6 +63,12 @@ const nearestFinderAlgo = (coord1, coord2) => {
   const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
   return R * c; // distance in km
 }
+
+
+/*
+Retrieves and format dataset map points
+*/
+
 class MapService{
   async retrieve(dataId, filters){
       const keyword = (filters || '').toLowerCase().trim();
@@ -60,6 +79,7 @@ class MapService{
 
       let formattedData = formatData(parsedData);
 
+      // Keyword search logic
       if (keyword) {
           const keywords = keyword.split(/\s+/).filter(Boolean); // split by spaces
           formattedData = formattedData.filter(point => {
@@ -79,9 +99,12 @@ class MapService{
     return formattedData;
 }
 
+  // Finds nearest locations to the user based on address
   async nearest(datasetId, address, filters, limit) {
-    if (!address) return this.retrieve(datasetId, filters);
+    // if no address, use the normal retrieve function 
+    if (!address) return this.retrieve(datasetId, filters)
 
+      // geocode the address keyed in
     const addrFinder = await fetch(
       `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(
         address
@@ -104,6 +127,7 @@ class MapService{
       throw new Error("No locations found")
     }
 
+    // map each location and calc the distance
     const results = points
       .filter((p) => p.location)
       .map((p) => {

@@ -3,6 +3,7 @@ import axios from 'axios'
 import Sidebar from '../../components/Sidebar.js'
 import { useNavigate } from 'react-router-dom'
 
+// Frequently asked questions
 const FAQ = () =>{
     const navigate = useNavigate()
     

@@ -3,6 +3,7 @@ import axios from 'axios'
 import { useNavigate, useLocation } from 'react-router-dom'
 import Navbar from '../../components/Navbar'
 
+// Resetting new password
 export default function ResetNew() {
   const [newPass, setNewPass] = useState('')
   const [confirmPass, setConfirmPass] = useState('')

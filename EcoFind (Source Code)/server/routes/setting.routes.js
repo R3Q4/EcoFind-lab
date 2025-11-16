@@ -21,7 +21,7 @@ const upload = multer({
 })
 const router = Router()
 
-// Public Routes
+// Public Settings Routes
 router.post("/fields/user", userMiddleware, SettingController.changeFieldsUser)
 router.post("/fields", authMiddleware, SettingController.changeFields)
 router.delete("/", authMiddleware, SettingController.deleteAccount)

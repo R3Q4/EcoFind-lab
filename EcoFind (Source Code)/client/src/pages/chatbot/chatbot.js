@@ -2,6 +2,8 @@ import React , { useState } from 'react'
 import Sidebar from "../../components/Sidebar"
 import ChatbotIcon from './chatbotIcons'
 
+
+// Chatbot UI 
 const Chatbot = () => {
   const [chatHistory, setChatHistory] = useState([
     {role: 'model', text:'Hello! How can I help you?'}

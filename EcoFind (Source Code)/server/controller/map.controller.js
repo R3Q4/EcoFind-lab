@@ -1,5 +1,10 @@
 import MapService from '../service/map.service.js'
 
+/*
+ * - Extract and validate query parameters from requests.
+ * - Delegate business logic to MapService for data retrieval and processing.
+ * - Handle errors using Express's next() function and logging.
+*/
 class MapController{
     async retrieve(req, res, next){
         try{

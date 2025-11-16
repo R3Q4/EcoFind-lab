@@ -1,5 +1,14 @@
 import ShareService from '../service/share.service.js'
 
+/*
+ * - uploading: Upload a new post.
+ * - retrieve: Get all posts.
+ * - like / unlike: Like or unlike a post.
+ * - likeCount: Get the number of likes for a post.
+ * - isLiked: Check if a user has liked a post.
+ * - addComment / retrieveComment: Manage post comments.
+ * - deletePost: Delete a post.
+*/
 
 class ShareController {
     async uploading(req, res, next) {

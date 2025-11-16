@@ -4,6 +4,7 @@ import 'leaflet/dist/leaflet.css'
 import {Icon } from 'leaflet'
 import L from 'leaflet'
 
+// Plotting locations 
 export default function Map ({ donationPoints, openModal }){
     const SGPOSITION = [1.3521, 103.8198]
 

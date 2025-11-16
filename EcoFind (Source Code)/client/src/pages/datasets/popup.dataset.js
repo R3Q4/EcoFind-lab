@@ -1,5 +1,7 @@
 import React from 'react'
 
+
+// Popup for each location
 export default function Popup({ showModal, selectedPoint, closeModal}){
     if (!showModal || !selectedPoint) return null
     return(

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import axios from 'axios'
 import UserPic from "../profile/user.profile"
 
+// Creating new post
 function Create(){
     const [file, setFile] = useState()
     const [title, setTitle] = useState()

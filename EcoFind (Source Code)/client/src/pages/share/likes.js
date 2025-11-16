@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import axios from 'axios'
 
+// Liking a post
 function Like({ postId }) {
   const [liked, setLiked] = useState(false)
   const [loading, setLoading] = useState(false)

@@ -5,6 +5,8 @@ import { useNavigate, Link } from 'react-router-dom'
 import Navbar from "../../components/Navbar"
 import CheckPass from './checkPass'
 
+// Signing up for account
+
 function Signup(){
   const navigate = useNavigate()
 

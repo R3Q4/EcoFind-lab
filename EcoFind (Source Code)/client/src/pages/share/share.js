@@ -5,6 +5,7 @@ import Post from './posts.share'
 import Create from './create.share'
 import Retrieve from './retrieve.share'
 
+// Different components to main share page
 function Share(){
 
     const [transfer, setTransfer] = useState('')

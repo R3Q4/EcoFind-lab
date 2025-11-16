@@ -4,6 +4,8 @@ import { useNavigate } from 'react-router-dom'
 
 
 import Navbar from "../../components/Navbar"
+    
+// Removing account from system
 
 export default function Forget() {
 

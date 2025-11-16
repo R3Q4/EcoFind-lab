@@ -1,5 +1,6 @@
 import React from 'react'
 
+//Chatbot Icons for chatbot
 const ChatbotIcon = ( { role }) => {
     const isBot = role === 'model'
     const icon = isBot ? 'smart_toy' : 'person'

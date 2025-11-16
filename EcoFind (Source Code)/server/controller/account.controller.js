@@ -1,6 +1,16 @@
 import AccountService from '../service/account.service.js'
 
+
+/**
+ * Handles all account-related HTTP requests:
+ *  - retrieve: fetches accounts, optionally filtered by keywords
+ *  - toOwner: elevates a user to an owner role
+ *  - toAdmin: elevates a user to an admin role
+ *
+ */
+
 class AccountController {
+
     async retrieve(req, res, next) {
         try {
             const accounts = await AccountService.retrieve(req.query.keywords)

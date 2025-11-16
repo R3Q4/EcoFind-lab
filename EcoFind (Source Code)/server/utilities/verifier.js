@@ -1,3 +1,11 @@
+/*
+  1. Checks that an Authorization header exists and follows the Bearer format.
+  2. Ensures the token is not in the blacklist (revoked).
+  3. Verifies the token using the server's JWT secret.
+  4. Validates that required payload fields exist (id, role).
+  5. Attaches decoded user info to `req.user` and the token to `req.token`.
+ */
+
 import jwt from 'jsonwebtoken'
 import dotenv from 'dotenv'
 
@@ -13,6 +21,8 @@ const verifyToken = async (req, res, next) => {
 
     const token = authHeader.split(" ")[1]
 
+
+    // checks if token is revoked - blacklisted
     if (isBlacklisted(token)) {
         return res.status(401).json({error: "Token revoked"})
     }

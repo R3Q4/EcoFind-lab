@@ -1,5 +1,6 @@
 import React from 'react'
 
+// Searching based on keywords
 export default function Search({ inputValue, setInputValue, onSearch}){
     return(
         <form

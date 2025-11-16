@@ -1,3 +1,18 @@
+/*
+ * SettingService handles all user account and profile management,
+ * including retrieving and updating profile information,
+ * changing username, email, password, profile picture, privacy settings,
+ * and deleting accounts.
+ *
+ * This service interacts with:
+ *  - accountsDao: account-related data
+ *  - usersDao: user-related data
+ *  - bcrypt: password hashing
+ *  - jwt: token verification
+ *  - mailer utility: sending notifications for changes
+ *  - blacklister: invalidating tokens on sensitive changes
+*/
+
 import bcrypt from 'bcrypt'
 import dotenv from 'dotenv'
 import jwt from 'jsonwebtoken'
@@ -10,13 +25,19 @@ import { blacklistToken } from '../utilities/blacklister.js'
 import { send } from '../utilities/mailer.js'
 
 dotenv.config()
+/*
+ - Service handling user account settings, profile updates, 
+ - credential changes, and account deletion.
+ */
 
 class SettingService {
+    // retrieve account of a user
     async retrieveInfo(user_id){
         await accountsDao.retrieveInfo(user_id)
         return result
     }
     
+    // updates username and gender for a user
     async updateUser(user_id, username, gender){
         const fieldsToUpdate = {}
         if (username) {fieldsToUpdate.username = username}
@@ -26,24 +47,30 @@ class SettingService {
         return this.retrieveProfile(user_id)
     }
     
+    // Updates user profile picture
     async changePic(user_id, pic){
         await accountsDao.updatePic(user_id, pic)
     }
     
+    // Fetches Profile picture for a user
     async retrievePic(user_id){
         const result = await accountsDao.retrievePic(user_id, true)
         return (result && result.length >0) ? result[0] : null
     }
+
+    // Updates username directly 
     async updatedUsername(user_id, updatedUsername){
         const result = await accountsDao.changeUsername(user_id, updatedUsername)
         return result
     }
 
+    // Retrieves user's username
     async retrieveUsername(user_id){
         const result = await accountsDao.retrieveUsername(user_id)
         return result
     }
 
+    // Retrieves user's full profile
     async retrieveProfile(user_id){
         const pic = await accountsDao.retrievePic(user_id)
         const username = await accountsDao.retrieveUsername(user_id)
@@ -56,6 +83,7 @@ class SettingService {
         return profile
     }
 
+    // Updates username and email based on fields
     async changeFields(id, updatedDetails) {
         if (updatedDetails.username) {
             await this.changeUsername(id, updatedDetails.username)
@@ -74,6 +102,7 @@ class SettingService {
         }
     }
 
+    // changes username of a user
     async changeUsername(id, new_username) {
         const existing = await accountsDao.retrieveByUsername(new_username)
         
@@ -84,6 +113,7 @@ class SettingService {
         await accountsDao.update(id, 'username', new_username)
     }
 
+    // changes user's email after validation
     async changeEmail(id, new_email) {
         const validEmail = verifyEmail(new_email) 
 
@@ -100,6 +130,7 @@ class SettingService {
         await accountsDao.update(id, 'email', new_email)
     }
 
+    // changes a user password and sends email notification
     async changePassword(id, old_password, new_password, token) {
         const user = await accountsDao.retrieveById(id)
         if (!user || !(await bcrypt.compare(old_password, user.password))) {
@@ -136,6 +167,7 @@ class SettingService {
         await usersDao.update(id, 'privacy', privacyBool)
     }
 
+    // deletes a user account
     async deleteAccount(user_id, token) {
         try {
             const email = await accountsDao.retrieveEmail(user_id)
@@ -143,7 +175,8 @@ class SettingService {
             const Email_Sub = 'Automatic Email for Deleting Account'
             const Email_Msg = `Click on the following link to delete your account`
         
-            // Delete account email
+            // Delete account email using 
+            // sends account deletion confirmation email
             await send(email, link, Email_Sub, Email_Msg)
             return true
         } catch (err) {
@@ -152,6 +185,7 @@ class SettingService {
         
     }
 
+    // confirms delete using signed JWT token
     async confirmDelete(token) {
         try{
             console.log("SS")

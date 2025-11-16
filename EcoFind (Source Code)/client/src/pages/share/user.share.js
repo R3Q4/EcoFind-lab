@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import axios from 'axios'
 
+// Handle User's profile picture
 const UserProfile = ({ userId }) => {
   const [profile, setProfile] = useState(null)
 

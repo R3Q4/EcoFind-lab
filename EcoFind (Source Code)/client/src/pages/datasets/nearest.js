@@ -9,7 +9,7 @@ import Choose from './choose.dataset.js'
 import APopup from './popup.dataset.js'
 import Category from './userFilter.dataset'
 
-
+// Finding nearest donation point
 function Nearest(){
   const [donationPoints,setDonationPoints] = useState([])
 

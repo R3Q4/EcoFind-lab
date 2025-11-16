@@ -3,6 +3,7 @@ import Sidebar from '../../components/Sidebar.js'
 import axios from 'axios'
 import { useNavigate } from 'react-router-dom'
 
+// Viewing past enquiries submitted
 const ViewEnquiry = () =>{
     const navigate = useNavigate()
     const [response, setResponse] = useState([])

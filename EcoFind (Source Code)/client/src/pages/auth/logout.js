@@ -1,13 +1,16 @@
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 
+// logging out of account
 export default function Logout() {
   const navigate = useNavigate();
 
+  // removing sign in token
   useEffect(() => {
     localStorage.removeItem('token')
     localStorage.removeItem('user')
 
+    //redirect user
     navigate('/signup', { replace: true });}, [navigate])
 
   return (

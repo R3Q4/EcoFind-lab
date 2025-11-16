@@ -4,7 +4,7 @@ import authMiddleware from '../middleware/auth.middleware.js'
 
 const router = Router()
 
-// Public Routes
+// Public authentication Routes
 router.post("/register", AuthController.register)
 router.get("/verify", AuthController.verify)
 

@@ -1,5 +1,6 @@
 import React from 'react';
 
+// Cards to display filters based on categories
 export default function Category({ currentCategories, category, setCategory }) {
     return (
         <div className="flex justify-center flex-wrap gap-2 my-4">

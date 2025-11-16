@@ -6,6 +6,7 @@ import Why from './why.info'
 import Stats from './stats.info'
 import Article from './article.info'
 
+// About page to find different components
 const About = () => {
     const section = useRef(null)
     const section1 = useRef(null)

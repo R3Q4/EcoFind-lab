@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import ProfilePic from './user.share'
 
+// Comments section for share
 export default function CommentSection({ postId, userId, token }) {
   const [comments, setComments] = useState([]);
   const [newMessage, setNewMessage] = useState('');

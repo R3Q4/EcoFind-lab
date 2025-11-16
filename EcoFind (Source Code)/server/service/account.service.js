@@ -1,7 +1,14 @@
+/*
+ * AccountService handles business logic related to account retrieval,
+ * filtering, and administrative elevation. It interacts with the
+ * accounts and users data layer and manages transactions where needed.
+*/
+
 import pool from '../config/database.js'
 import accountDao from '../dao/accounts.dao.js'
 import userDao from '../dao/users.dao.js'
 
+// Helper function to check if account matches provided keywords
 const matchKeywords = (account, keywords) => {
     if (!keywords) return true
 
@@ -12,7 +19,9 @@ const matchKeywords = (account, keywords) => {
     )
 }
 
+// Service class to manage user account
 class AccountService {
+    // retrieve accounts optimally filtered by keywords
     async retrieve(keywords) {
         const accounts =  await accountDao.retrieve()
         const filtered_accounts = accounts.filter(account => matchKeywords(account, keywords))
@@ -21,7 +30,7 @@ class AccountService {
         return result
     }
 
-
+    // Elevate user from account to admin
     async elevateToAdmin(id) {
         let connection
         try {

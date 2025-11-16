@@ -1,3 +1,16 @@
+/*
+ * AuthService handles all authentication and account-credential–related
+ * functionalities including login, registration, email verification,
+ * password reset, and logout token invalidation.
+ *
+ * This service interacts with:
+ *  - accountDao: account records
+ *  - userDao: user profile records
+ *  - JWT for authentication tokens
+ *  - bcrypt for password hashing
+ *  - mailer utilities for sending verification & reset emails
+*/
+
 import jwt from 'jsonwebtoken'
 import dotenv from 'dotenv'
 import bcrypt from 'bcrypt'
@@ -10,6 +23,17 @@ import { blacklistToken } from '../utilities/blacklister.js'
 import { send } from '../utilities/mailer.js'
 
 dotenv.config()
+
+/**
+ * Authentication and account-management service.
+ *
+ * Handles:
+ * - Login / Register
+ * - Email verification
+ * - Password reset (forgot + reset)
+ * - Account logout (token blacklisting)
+ */
+
 
 class AuthService {
     async login({ email, password }) {
@@ -40,6 +64,8 @@ class AuthService {
         return token
     }
 
+
+    // registers a new user and sends verification email
     async register({ email, password }) {
         // Check for email and password validity
         const validEmail = verifyEmail(email)
@@ -107,6 +133,8 @@ class AuthService {
         }
     }
 
+
+    //verify user that logs in using a token
     async verify(token){
         try{
             const decoded = jwt.verify(token, process.env.JWT_SECRET)
@@ -118,7 +146,8 @@ class AuthService {
             return false
         }
     }     
-        
+    
+    // reseting passwrod 
     async reset(token, newPass){
         try{
         const decoded = jwt.verify(token, process.env.JWT_SECRET)
@@ -138,6 +167,7 @@ class AuthService {
         }
     }
 
+    // Handling forget password
     async forget( email ) {
         // Check for valid email
         const validEmail = verifyEmail(email)

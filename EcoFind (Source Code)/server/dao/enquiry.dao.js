@@ -1,5 +1,11 @@
 import pool from '../config/database.js'
 
+/*
+TABLE SCHEMA: 
+enquiries (id, user_id, subject, category, message, reply, created_at, replied_at, status)
+*/
+
+
 class EnquiryDAO {
     async create(user_id, category, subject, message, status){
         const query = `INSERT INTO enquiries (user_id, category, subject, message, status) VALUES (?, ?, ?, ?, ?)` 

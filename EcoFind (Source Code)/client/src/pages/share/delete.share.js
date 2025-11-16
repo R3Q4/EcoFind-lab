@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import axios from 'axios'
 
+// Deleting post
 export default function DeleteShare ({postId, token}) {
     const [popup, setPopup] = useState(false)
     const [status, setStatus] = useState('')

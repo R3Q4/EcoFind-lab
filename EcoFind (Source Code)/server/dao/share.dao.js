@@ -2,8 +2,8 @@ import pool from '../config/database.js'
 
 /*
 TABLE SCHEMA: 
-KEY: 
-FOREIGN KEY: 
+comments (id, user_id, img, shared_at, title, tag)
+shares(id, post_id, user_id, message, commented_at)
 */
 
 class ShareDao {

@@ -6,6 +6,7 @@ import Like from './likes'
 import Comments from './comments.share'
 import DeleteButton from './delete.share'
 
+// Sharing posts - Retriving past individual post
 function Post({post, token}){
     const [userId, setUserId] = useState(null)
     const [error, setError] = useState(false)

@@ -1,5 +1,13 @@
 import SettingService from '../service/setting.service.js'
 
+/*
+ * - retrieveInfo: Get user's account info.
+ * - retrieveId: Get authenticated user's ID.
+ * - changeUsername / changePic / changePassword: Update user profile fields.
+ * - retrievePic / retrieveUser / retrieveUsername: Fetch profile or username information.
+ * - updateUser / changeFieldsUser / changeFields: Update user account details.
+ * - deleteAccount / confirmDelete: Initiate and confirm account deletion.
+*/
 class SettingController {
     async retrieveInfo(req, res, next) {
         try {

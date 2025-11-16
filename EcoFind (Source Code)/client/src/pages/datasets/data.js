@@ -8,7 +8,7 @@ import axios from 'axios'
  import Choose from './choose.dataset.js'
  import APopup from './popup.dataset.js'
  import Category from './userFilter.dataset'
-
+// Plotting map and locations
 function Map(){
   const [donationPoints,setDonationPoints] = useState([])
   const [loading, setLoading] = useState(false)

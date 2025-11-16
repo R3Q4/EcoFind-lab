@@ -5,6 +5,7 @@ import { useNavigate} from 'react-router-dom'
 
 import UserProfile from "./user.profile";
 
+// Viewing profile that contains personal information, profile picture, username
 const Profile = () =>{
 
     const navigate = useNavigate()
